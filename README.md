@@ -21,6 +21,17 @@ covers the Muse-Glimmer engine work with exact sampled speculative drafting.
 | Engine | Basalt-RTX40 fork v0.3.19 (upgraded from v0.3.12 after a same-harness A/B) | github.com/FahadAlAlawi/basalt-RTX40 (MIT) |
 | Drafter | `--drafter dflash2` (built in) | ships with the engine |
 
+## Get it running (from-zero guide)
+
+**[docs/SETUP.md](docs/SETUP.md)** walks a fresh Windows box through every step:
+engine download + install, the cuBLAS-13 DLL gotcha, the pack download command,
+first launch, and verification. Ready-made files:
+
+- `examples/serve-1m.cmd` — the launcher (edit two paths, run)
+- `examples/basalt_swift_config.json` — the relaxed 262K variant, config-json style
+- `scripts/watchdog.vbs` — 5-minute keep-alive watchdog for production use
+- `scripts/run_needle.py` — verify 1M recall yourself with the exact needle test below
+
 ## The live configuration (one line, that's the whole secret)
 
 ```
@@ -67,8 +78,8 @@ image (shapes, colors, embedded text) in ~1 s.
   v0.3.18/19's Ada tuning DID transfer, +12.5% decode. Pack-specific claims need a
   pack-specific bench: the vendor's "+5.9%" was understated for us.)
 - Run the server detached with captured output + a watchdog that revives it
-  (a 5-minute-cycle `tasklist` check + relaunch script). Console-window servers die
-  with the window.
+  (`scripts/watchdog.vbs` — a 5-minute-cycle `tasklist` check + relaunch).
+  Console-window servers die with the window.
 - Where did the engine gains come from without any pack change? Upstream Ada/sm_89
   tuning (W4A4 INT8 prefill path, adaptive draft-expert cache) — i.e. engine updates
   can be free speed on old hardware; re-bench after every update.
