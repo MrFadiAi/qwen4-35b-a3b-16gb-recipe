@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "C:/models/Qwen4-35B-A3B-STQ-3.000bpw-16GB.basalt",
+      "alias": "Swift-Qwen4-35B-A3B",
+      "kv": "nvfp4",
+      "max-context": 262144,
+      "ple-io": "direct",
+      "drafter": "dflash2",
+      "vision": "dynamic"
+    }
+  ],
+  "server": {
+    "port": 8080,
+    "allowed-host": [
+      "<your-hostname>",
+      "<your-hostname>:8443"
+    ]
+  }
+}
