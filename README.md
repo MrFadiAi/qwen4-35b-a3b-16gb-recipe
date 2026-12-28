@@ -12,9 +12,6 @@ notes* are what this repo adds. All numbers below were measured on one RTX 4080
 Our other repo, [strata-sm89-sdraft](https://github.com/MrFadiAi/strata-sm89-sdraft),
 covers the Muse-Glimmer engine work with exact sampled speculative drafting.
 
-> Mirrors: GitHub (this repo) · [Hugging Face](https://huggingface.co/unifer/qwen4-35b-a3b-16gb-recipe) ·
-> Muse repo also on [Hugging Face](https://huggingface.co/unifer/strata-sm89-sdraft)
-
 ## The parts (all public)
 
 | Part | What | Source |
