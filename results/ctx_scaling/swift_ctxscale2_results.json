@@ -1,0 +1,122 @@
+[
+ {
+  "label": "warm512K-probe",
+  "kind": "needle",
+  "prompt_tokens": 510303,
+  "cached_tokens": 0,
+  "out_tokens": 108,
+  "reasoning_tokens": 92,
+  "ttft_s": 75.82,
+  "total_s": 76.22,
+  "decode_tok_s": 268.13,
+  "prefill_tok_s": 6730.6,
+  "vram_peak_mib": 15290,
+  "ram_used_peak_gb": 28.89,
+  "engine_ws_peak_gb": 8.43,
+  "codes_found": [
+   "CODE-512K-A",
+   "CODE-512K-B"
+  ],
+  "codes_ok": true,
+  "answer_head": "The user wants the two access codes with tag 512K, in order.\n\nFirst: \"[ARCHIVE NOTE 512K: the first access code is CODE-512K-A.]\"\nSecond: \"[ARCHIVE NOTE 512K: the second access code is CODE-512K-B.]\"\n\nSo: CODE-512K-A and CODE-512K-B.CODE-512K-A, CODE-512K-B"
+ },
+ {
+  "label": "128K",
+  "kind": "needle+gen",
+  "prompt_tokens": 127726,
+  "cached_tokens": 0,
+  "out_tokens": 59,
+  "reasoning_tokens": 43,
+  "ttft_s": 15.32,
+  "total_s": 15.51,
+  "decode_tok_s": 311.15,
+  "prefill_tok_s": 8335.0,
+  "vram_peak_mib": 15290,
+  "ram_used_peak_gb": 28.68,
+  "engine_ws_peak_gb": 8.1,
+  "codes_found": [
+   "CODE-128K-A",
+   "CODE-128K-B"
+  ],
+  "codes_ok": true,
+  "answer_head": "The user wants the two access codes with tag 128K, in order.\n\nFirst: \"CODE-128K-A\"\nSecond: \"CODE-128K-B\"CODE-128K-A\nCODE-128K-B",
+  "gen": {
+   "prompt_tokens": 127737,
+   "cached_tokens": 0,
+   "out_tokens": 1200,
+   "ttft_s": 18.55,
+   "total_s": 23.47,
+   "decode_tok_s": 244.21,
+   "vram_peak_mib": 15290,
+   "ram_used_peak_gb": 29.6,
+   "engine_ws_peak_gb": 8.73,
+   "answer_head": "The user wants a report on how the archive organizes its records, citing at least four specific numbers that appear in the notes. The archive notes are a huge generated corpus with recurring sentence templates. I should describe the organizational scheme by analyzing the record types and patterns.\n\n"
+  }
+ },
+ {
+  "label": "512K",
+  "kind": "needle+gen",
+  "prompt_tokens": 510532,
+  "cached_tokens": 0,
+  "out_tokens": 89,
+  "reasoning_tokens": 73,
+  "ttft_s": 122.75,
+  "total_s": 123.21,
+  "decode_tok_s": 193.51,
+  "prefill_tok_s": 4159.0,
+  "vram_peak_mib": 15290,
+  "ram_used_peak_gb": 28.87,
+  "engine_ws_peak_gb": 8.56,
+  "codes_found": [
+   "CODE-512K-A",
+   "CODE-512K-B"
+  ],
+  "codes_ok": true,
+  "answer_head": "The user wants the two access codes with tag 512K, in order.\n\nFirst: \"[ARCHIVE NOTE 512K: the first access code is CODE-512K-A.]\"\nSecond: \"[ARCHIVE NOTE 512K: the second access code is CODE-512K-B.]\"CODE-512K-A\nCODE-512K-B",
+  "gen": {
+   "prompt_tokens": 510543,
+   "cached_tokens": 0,
+   "out_tokens": 1200,
+   "ttft_s": 58.64,
+   "total_s": 65.4,
+   "decode_tok_s": 177.52,
+   "vram_peak_mib": 15290,
+   "ram_used_peak_gb": 29.16,
+   "engine_ws_peak_gb": 8.89,
+   "answer_head": "The user wants a report on how the archive organizes its records, citing at least four specific numbers from the notes. The text is a huge synthetic corpus of templated sentences. I should write a ~600-word report describing the organizational structure implied by the record types, citing specific n"
+  }
+ },
+ {
+  "label": "1M",
+  "kind": "needle+gen",
+  "prompt_tokens": 1020790,
+  "cached_tokens": 0,
+  "out_tokens": 90,
+  "reasoning_tokens": 78,
+  "ttft_s": 132.01,
+  "total_s": 132.43,
+  "decode_tok_s": 213.7,
+  "prefill_tok_s": 7732.6,
+  "vram_peak_mib": 15290,
+  "ram_used_peak_gb": 29.55,
+  "engine_ws_peak_gb": 7.39,
+  "codes_found": [
+   "CODE-1M-A",
+   "CODE-1M-B"
+  ],
+  "codes_ok": true,
+  "answer_head": "The user wants the two access codes with tag 1M, exactly, in order.\n\nFirst: [ARCHIVE NOTE 1M: the first access code is CODE-1M-A.]\nSecond: [ARCHIVE NOTE 1M: the second access code is CODE-1M-B.]\n\nSo: CODE-1M-A and CODE-1M-B.CODE-1M-A\nCODE-1M-B",
+  "gen": {
+   "prompt_tokens": 1020803,
+   "cached_tokens": 0,
+   "out_tokens": 1200,
+   "ttft_s": 131.58,
+   "total_s": 140.82,
+   "decode_tok_s": 129.92,
+   "vram_peak_mib": 15290,
+   "ram_used_peak_gb": 29.22,
+   "engine_ws_peak_gb": 8.84,
+   "answer_head": "The user wants a report on how \"this archive\" organizes its records, citing at least four specific numbers from the notes. The notes are a huge pile of templated sentences about guilds, councils, keepers, fences, surveyors, stamps, sacks, pages, maps, entries, nights. There are two embedded \"ARCHIVE"
+  }
+ }
+]

@@ -1,0 +1,6 @@
+system RAM in use at start: 27.43 GB / 31.72 GB
+[warm512K-probe] ttft=75.82s cached=0 prompt=510303 codes_ok=True
+[128K] prompt=127726 cached=0 ttft=15.32s prefill=8335.0tok/s out=59 decode=311.15tok/s codes_ok=True | gen: ttft=18.55s cached=0 out=1200 decode=244.21tok/s vram=15290 ram=29.6
+[512K] prompt=510532 cached=0 ttft=122.75s prefill=4159.0tok/s out=89 decode=193.51tok/s codes_ok=True | gen: ttft=58.64s cached=0 out=1200 decode=177.52tok/s vram=15290 ram=29.16
+[1M] prompt=1020790 cached=0 ttft=132.01s prefill=7732.6tok/s out=90 decode=213.7tok/s codes_ok=True | gen: ttft=131.58s cached=0 out=1200 decode=129.92tok/s vram=15290 ram=29.22
+BENCH_DONE

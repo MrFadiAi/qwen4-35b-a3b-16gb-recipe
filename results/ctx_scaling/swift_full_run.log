@@ -1,0 +1,7 @@
+system RAM in use at start: 28.1 GB / 31.72 GB
+calibration: 24117 chars -> 6061 tokens => 3.979 chars/token
+[10K] prompt_tokens=11801 ttft=0.06s total=0.4s decode=None tok/s prefill=None tok/s vram_peak=15291MiB ram_peak=28.13GB ws_peak=10.87GB codes_ok=True
+[128K] prompt_tokens=127615 ttft=39.41s total=39.63s decode=None tok/s prefill=None tok/s vram_peak=15291MiB ram_peak=30.53GB ws_peak=12.48GB codes_ok=True
+[512K] prompt_tokens=510309 ttft=138.96s total=139.36s decode=None tok/s prefill=None tok/s vram_peak=15290MiB ram_peak=28.84GB ws_peak=11.76GB codes_ok=True
+[1M] prompt_tokens=1020508 ttft=131.85s total=132.3s decode=None tok/s prefill=None tok/s vram_peak=15290MiB ram_peak=28.88GB ws_peak=9.86GB codes_ok=True
+BENCH_DONE

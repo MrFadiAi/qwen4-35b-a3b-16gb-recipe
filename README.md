@@ -74,6 +74,24 @@ Deep recall at 1M: needle 3/3 FOUND at 27,066 / 54,123 / 107,079 prompt tokens.
 Vision end-to-end through a reverse proxy: correct description of a drawn test
 image (shapes, colors, embedded text) in ~1 s.
 
+## Context scaling measured: 128K / 512K / 1M — full suite (2026-12-29)
+
+The production config above was pushed through the same needle protocol as the Muse repo
+(hidden codes at 10% + 90% depth, unique document per size = cold prefill):
+
+| Context | TTFT | Decode at full ctx | VRAM peak | Recall |
+|---|---|---|---|---|
+| 128K | **15.3 s** | 244 tok/s | 15.3 GB | ✅ |
+| 512K | **2 m 03 s** | 178 tok/s | 15.3 GB | ✅ |
+| 1M | **2 m 12 s** (reproduced twice) | 130 tok/s | 15.3 GB (zero growth) | ✅ |
+
+Decode degrades gracefully 294 → 244 → 178 → 130 tok/s as the context fills — no collapse.
+The memory story: NVFP4 KV ≈ 2 KB/token → 1M tokens ≈ 2 GB of KV, pinned in RAM by
+`--kv-resident 20480`; VRAM never grows. Full method, harness, and raw receipts in
+[docs/CONTEXT-SCALING.md](docs/CONTEXT-SCALING.md). Head-to-head with Muse — speed, quality,
+memory, and every Muse engine we measured — in one page:
+[docs/swift-vs-muse.html](docs/swift-vs-muse.html).
+
 ## Ops notes we learned the hard way
 
 - Rollbacks: keep the previous engine directory intact; repointing the launcher is a
