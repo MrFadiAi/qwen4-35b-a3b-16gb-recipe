@@ -27,6 +27,22 @@ CONFIGS = {
     #     exhaustion on hard items is costing us points.
     "bigbudget": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "effort": "xhigh",
                   "system": None, "max_tokens": 65536},
+    # G/H — flip-proof arms: the two ceiling items sampled 3x per budget
+    "ce32": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "effort": "xhigh",
+             "system": None, "max_tokens": 32768},
+    "ce64": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "effort": "xhigh",
+             "system": None, "max_tokens": 65536},
+    # I — prod42 recipe + serving-layer instruction-discipline prompt (documented
+    #     as a serving choice, not the raw model; the prompt is in the receipts)
+    "iprompt": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "effort": "xhigh",
+                "system": ("Follow the user's formatting and counting constraints exactly. "
+                           "Before answering, re-read the request's constraints and check your "
+                           "draft against each one. For character-level manipulation (reversing, "
+                           "spelling), work through the text one character at a time."),
+                "max_tokens": 65536},
+    # J — prod42 recipe + self-verification second pass on math
+    "selfcheck": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "effort": "xhigh",
+                  "system": None, "max_tokens": 65536, "selfcheck": True},
 }
 
 def get(name):

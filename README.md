@@ -111,16 +111,22 @@ zero downtime:
 | temp 0.6 | | 88.1 |
 | effort high | | 87.7 (2.1× faster) |
 
-**Every sampling change made it worse — the served defaults are already right.** But one
-request-pattern change DID work: the wrapper caps thinking at 75% of the client's
-`max_tokens`, and two math fails died at exactly that ceiling. Asking for
-`max_tokens 65536` (49k thinking) — same sampling, same server, zero downtime — lifted the
-index to **94.0** (+2.0): one hard item used 46k thinking tokens to finish, more than
-double the old cap. What's left: one problem that exhausts even 49k thinking, and two
-instruction-following weaknesses (character reversal, strict sentence counting) that no
-setting fixes. Full method, the composite receipt, per-item raw runs, and the harness to
-reproduce: [docs/SWIFT42.md](docs/SWIFT42.md) + `swift42/`, dashboard:
-[`swift42/swift42_dashboard.html`](swift42/swift42_dashboard.html).
+**Every sampling change made it worse — the served defaults are already right.** Raising the
+client request to `max_tokens 65536` (the wrapper caps thinking at 75% of it) measured 94.0
+once — but a 12-run flip-proof (`runs/flip_proof.log`) showed the two hardest math items are
+variance-dominated, not budget-blocked: the model's thinking simply expands to fill whatever
+budget it gets, and pass/fail is decided by whether the enumeration converges before the cap.
+div7sum20 passes ~half the time at **either** budget (2/3 at 24.5k, 2/4 at 49k); twinprimes
+never converged in a single pass, 0/8, near-misses every time. **So the honest claims are:
+(1) keep the served defaults — every sampling alternative lost; (2) bigger requests are safe
+headroom, not a quality win; (3) single-run index deltas within ±2 points are noise on this
+80-item battery.** A "discipline" system prompt measured **worse** (88.7 — it broke three
+coding items and moved nothing). The one real quality lever found: a **self-check second
+pass on math** — the model re-reads its own solution and re-checks the arithmetic — moved
+the two hardest items from **4/16 combined to 6/8** (div7sum20 4/8→4/4, twinprimes 0/8→2/4,
+its first-ever passes; p≈0.03), at ~2.3× wall time on hard items only.
+Full method, receipts, and the harness to reproduce: [docs/SWIFT42.md](docs/SWIFT42.md) +
+`swift42/`, dashboard: [`swift42/swift42_dashboard.html`](swift42/swift42_dashboard.html).
 
 ## Ops notes we learned the hard way
 

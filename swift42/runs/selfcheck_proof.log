@@ -1,0 +1,6 @@
+selfcheck div7sum20 #1: PASS draft=? final=4214 key=4214 think=94645 (347.4s)
+selfcheck div7sum20 #2: PASS draft=? final=4214 key=4214 think=44781 (170.2s)
+selfcheck div7sum20 #3: PASS draft=? final=4214 key=4214 think=56212 (221.0s)
+selfcheck twinprimes #1: FAIL draft=? final=133 key=126 think=98304 (295.0s)
+selfcheck twinprimes #2: FAIL draft=? final=136 key=126 think=98304 (304.3s)
+selfcheck twinprimes #3: PASS draft=? final=126 key=126 think=98304 (311.79999999999995s)

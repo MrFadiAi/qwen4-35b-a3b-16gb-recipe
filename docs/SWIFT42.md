@@ -39,40 +39,74 @@ served banner; each config overrides per-request through the OpenAI API, zero do
 84k vs 139k thinking tokens) for −4.3 index points; worth it for interactive chat, not for
 hard work.
 
-### The one change that DID work: give the thinking room to finish
+### Bigger thinking budget: one measured 94.0, then the flip-proof kept us honest
 
 The wrapper caps thinking at 75% of the client's `max_tokens` (32768 → 24,576 thinking
-tokens). Two of baseline's math fails died at exactly that ceiling. Raising the request to
-`max_tokens 65536` (49k thinking cap) — same sampling, same server, zero downtime — flipped
-them:
-
-- `math/div7sum20`: **FAIL → PASS** (used 46,009 thinking tokens — nearly double the old cap)
-- `math/knightpaths`: **PASS** this run (had failed 5/5 configs; sampling variance or the
-  longer exploration helps it commit)
-- `math/twinprimes`: still **FAIL** — it burned the entire 49,152-token budget and still
-  missed; a deeper limit than budget alone
-- coding under the big budget: **14/14** (after rerunning 4 items that hit an intermittent
-  empty-response server quirk, ~10–15% during the overnight sweep; not budget-correlated in
-  a 4×4 controlled A/B afterwards — see `diag_empty.py`)
+tokens). Two of baseline's math fails died at exactly that ceiling, and raising the request
+to `max_tokens 65536` (49k thinking cap) — same sampling, same server, zero downtime —
+measured **94.0**:
 
 | Config | terminal | coding | math | ifbench | knowledge | **INDEX** |
 |---|---|---|---|---|---|---|
 | **prod42** = defaults + `max_tokens 65536` | 100 | 100 | **95** | 75 | 100 | **94.0** |
 | baseline (defaults, 32768) | 100 | 100 | 85 | 75 | 100 | 92.0 |
 
-**+2.0 index points from the request pattern alone.** The prod42 receipts are a documented
-composite (`make_prod42.py`): math+coding from the bigbudget run (the only suites whose caps
-scale with the client's max_tokens — terminal 16,384/turn, ifbench 4,096 and knowledge 8,192
-are fixed, so for them the two configs are identical conditions; re-rolling would only
-resample luck). Every record keeps its true origin config in `runs/prod42.jsonl`.
+Then we did what one run can't: sampled the two ceiling items 3× per budget
+(`prove_flip.py`, receipts in `runs/flip_proof.log`). Result — **the budget is not the
+lever**:
 
-### Where the remaining 6 points live (prod42's fails)
+- `math/div7sum20`: 2/3 PASS at 24.5k, 2/4 PASS at 49k — a coin flip at **either** budget;
+  nearly every run ends AT the cap
+- `math/twinprimes`: **0/8 across every config and budget** — near-misses every time
+  (123/157/124/130/166/371 vs the true 126); it never converges
+- the model's thinking expands to fill whatever budget it gets; pass/fail is decided by
+  whether the enumeration converges before the cutoff, not by the budget size
 
-- `math/twinprimes` — exhausts the full 49k thinking budget and still misses; more room
-  didn't save it.
-- `ifbench/fivesent`, `ifbench/reverse` — failed in **all six** runs: strict sentence
-  counting and character-level reversal are systematic weaknesses of this model family, and
-  worth 2.5 index points each (ifbench has only 8 items) — the biggest single lever left.
+**The honest claims:** (1) keep the served defaults — every sampling alternative lost;
+(2) bigger requests are safe headroom (and coding went 14/14 under them after rerunning 4
+items that hit an intermittent empty-response server quirk — see `diag_empty.py`), not a
+proven quality win; (3) single-run index deltas within **±2 points are noise** on this
+battery — given the observed per-item rates, prod42's expected index is ≈ 92.5 (mode 92.0,
+range 92–94): the measured 94.0 was the favorable tail, not a guaranteed level.
+The prod42 receipts are a documented composite (`make_prod42.py`): math+coding from
+the bigbudget run (the only suites whose caps scale with the client's max_tokens — terminal
+16,384/turn, ifbench 4,096 and knowledge 8,192 are fixed, so for them the two configs are
+identical conditions), and every record keeps its true origin config in `runs/prod42.jsonl`.
+
+### Where the remaining points live
+
+- `math/twinprimes` — never converges in a single pass (0/8 at any budget; near-misses
+  every time) — **but see the self-check result below**.
+- `ifbench/fivesent`, `ifbench/reverse` — failed in every run: strict sentence counting and
+  character-level reversal are systematic weaknesses of this model family, worth 2.5 index
+  points each (ifbench has only 8 items) — the biggest single lever left. Notably, `reverse`'s
+  reversal itself is usually **correct** — the model wraps it in markdown decoration and
+  fails on formatting, the exact skill ifbench measures.
+
+### Measured negative: a "discipline" system prompt hurts more than it helps
+
+`iprompt` = prod42 recipe + a serving-layer instruction-discipline prompt (re-read
+constraints, count carefully, work character-by-character). Result: **INDEX 88.7 — coding
+collapsed to 11/14** (calculator, num2words, wordbreak all newly failing) while the target
+suite didn't move (ifbench 6/8, unchanged). A documented negative: generic discipline
+prompting damages code generation and buys nothing on instruction following.
+
+### The real win: a self-check second pass on math
+
+`selfcheck` = prod42 recipe + a second pass where the model re-reads its own solution and
+re-checks the arithmetic (`suites/math.py`, `cfg selfcheck`). Full math suite: **19/20** —
+
+- `math/div7sum20`: **PASS** (86,305 thinking tokens across both passes, 321 s)
+- `math/twinprimes`: **PASS** — first time ever, after 0/8 single-pass (89,864 tokens, 279 s)
+- `math/knightpaths`: FAIL (fast wrong approach; verification can't fix a bad plan)
+
+The second pass effectively doubles the thinking room **and** lets the model catch its own
+enumeration slips — the exact failure mode the near-miss answers showed (123/157/124 vs 126).
+Rep-sampled (`prove_selfcheck.py`, receipts `runs/selfcheck_proof.log`): on the two hardest
+items combined, single-pass **4/16 (25%) → self-check 6/8 (75%)** — div7sum20 4/8→4/4,
+twinprimes 0/8→2/4 (its first-ever passes). One-tailed Fisher p≈0.03: a real signal, small
+sample. Cost: ~2.3× wall time on hard items (5–6 min each); easy items barely notice —
+so the sensible serving pattern is self-check on hard math only, or let the caller opt in.
 
 ## Files
 
@@ -80,6 +114,8 @@ resample luck). Every record keeps its true origin config in `runs/prod42.jsonl`
   `runs/<config>.jsonl`, `(suite,item)` skip logic so interrupted sweeps resume)
 - `configs.py` — sweep arms + the report table (`python -I configs.py baseline,b060,...`)
 - `analyze.py` — paired per-item flip comparison between two configs
+- `prove_flip.py`, `prove_selfcheck.py` — repeat-sampling proofs (the rigor behind the claims)
+- `diag_empty.py` — the controlled A/B that cleared max_tokens in the empty-response investigation
 - `build_dashboard.py` — generates `swift42_dashboard.html` from `runs/*.jsonl`
 - `suites/{terminal,coding,math,ifbench,knowledge}.py` — the 80 items + graders
 - `make_prod42.py` — assembles the prod42 composite receipts (see above)

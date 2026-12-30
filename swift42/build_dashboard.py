@@ -12,8 +12,8 @@ SUITE_LABELS = {
     "ifbench": "Instruction following",
     "knowledge": "Knowledge (MCQ)",
 }
-# validated dark categorical slots 1-6 (dataviz palette.md — adjacent-pair gates pass for bars)
-COLORS = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23"]
+# validated dark categorical slots 1-8 (dataviz palette.md — adjacent-pair gates pass for bars)
+COLORS = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"]
 SURFACE = "#191919"
 TEXT1, TEXT2 = "#efefef", "#9c9c9c"
 GRID = "#2e2e2e"
@@ -74,7 +74,9 @@ def build(configs):
         gx = ML + gi * (grp_w + gap_grp)
         for si, c in enumerate(configs):
             per, idx, meta = data[c]
-            v = per[s][0] if s in per else 0
+            if s not in per:
+                continue  # no bar for a suite this config didn't run
+            v = per[s][0]
             bx = gx + si * bar_w + bar_gap / 2
             bw = bar_w - bar_gap
             bh = max(1.5, MT + ploth - yv(v))

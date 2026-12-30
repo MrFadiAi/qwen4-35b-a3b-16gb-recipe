@@ -141,13 +141,33 @@ def _make(pid, statement, key):
         r = chat(msgs, temperature=cfg["temperature"], top_p=cfg["top_p"], effort=cfg["effort"],
                  max_tokens=cfg.get("max_tokens", 32768))
         ans = extract_answer(r["content"])
+        if cfg.get("selfcheck") and (ans or "").strip():
+            # second pass: the model re-reads its own solution and re-checks the arithmetic
+            vmsgs = list(msgs)
+            vmsgs.append({"role": "assistant", "content": r["content"] or ""})
+            vmsgs.append({"role": "user", "content":
+                          "Check your solution above step by step, especially the arithmetic. "
+                          "If you find an error, fix it and give the corrected final numeric "
+                          "answer wrapped in \\boxed{...}. If it is correct, repeat the same "
+                          "final answer wrapped in \\boxed{...}."})
+            rv = chat(vmsgs, temperature=cfg["temperature"], top_p=cfg["top_p"],
+                      effort=cfg["effort"], max_tokens=cfg.get("max_tokens", 32768))
+            ans2 = extract_answer(rv["content"])
+            draft_norm = re.sub(r"[\\,\s$]", "", ans).rstrip(".")
+            if (ans2 or "").strip():
+                ans = ans2
+            r = {**r,
+                 "draft_answer": draft_norm,
+                 "reasoning_tokens": (r["reasoning_tokens"] or 0) + (rv["reasoning_tokens"] or 0),
+                 "completion_tokens": (r["completion_tokens"] or 0) + (rv["completion_tokens"] or 0),
+                 "seconds": (r["seconds"] or 0) + (rv["seconds"] or 0)}
         norm = re.sub(r"[\\,\s$]", "", ans).rstrip(".")
         try:
             fv = float(norm)
             ok = fv == key and fv == int(fv)
         except Exception:
             ok = norm == str(key)
-        return {"pass": ok, "answer": norm, "key": key,
+        return {"pass": ok, "answer": norm, "key": key, "draft_answer": r.get("draft_answer"),
                 "reasoning_tokens": r["reasoning_tokens"], "completion_tokens": r["completion_tokens"],
                 "seconds": r["seconds"]}
     return {"id": pid, "fn": fn}
