@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swift42 index — Swift serving-parameter sweep</title>
+<style>
+  :root { color-scheme: dark; }
+  body { background:#191919; color:#efefef;
+        font: 14px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0; padding: 28px 34px; }
+  h1 { font-size: 19px; margin: 0 0 2px; }
+  h2 { font-size: 15px; color:#efefef; margin: 26px 0 10px; }
+  .sub { color:#9c9c9c; font-size: 12.5px; margin-bottom: 18px; }
+  .tiles { display: flex; gap: 14px; flex-wrap: wrap; }
+  .tile { border: 1px solid #2e2e2e; border-radius: 10px; padding: 12px 18px; min-width: 150px; }
+  .tile-name { font-size: 13px; color:#efefef; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
+  .tile-idx { font-size: 34px; font-weight: 650; margin-top: 6px; }
+  .tile-sub { color:#9c9c9c; font-size: 11.5px; }
+  .tile-meta { color:#9c9c9c; font-size: 11.5px; margin-top: 6px; }
+  .legend { display:flex; gap: 18px; margin: 4px 0 8px; }
+  .lg { color:#9c9c9c; font-size: 12px; }
+  svg { display: block; }
+  .bar { opacity: 0.92; }
+  .bar:hover { opacity: 1; stroke: #efefef; stroke-width: 1; }
+  #tip { position: fixed; background: #262626; color:#efefef; border: 1px solid #2e2e2e;
+        padding: 6px 9px; border-radius: 6px; font-size: 12px; pointer-events: none;
+        opacity: 0; transition: opacity .08s; max-width: 320px; }
+  table { border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: right; padding: 5px 12px; border-bottom: 1px solid #2e2e2e; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color:#9c9c9c; font-weight: 500; }
+  tr.idxrow td { color:#efefef; }
+  .note { color:#9c9c9c; font-size: 11.5px; max-width: 760px; }
+</style>
+</head>
+<body>
+<h1>Swift42 index — Swift serving-parameter sweep</h1>
+<div class="sub">One RTX 4080 · Swift (Qwen4-35B-A3B, Basalt-RTX40 wrapper) · 80 items across 5 suites,
+every score programmatically verified · sweep of 2026-12-30</div>
+<div class="tiles">
+      <div class="tile">
+        <div class="tile-name"><span class="dot" style="background:#338ced"></span>baseline</div>
+        <div class="tile-idx">92.0</div>
+        <div class="tile-sub">Swift42 index</div>
+        <div class="tile-meta">138,738 think tok · 1036s wall</div>
+      </div>
+      <div class="tile">
+        <div class="tile-name"><span class="dot" style="background:#e76624"></span>b060</div>
+        <div class="tile-idx">88.1</div>
+        <div class="tile-sub">Swift42 index</div>
+        <div class="tile-meta">147,597 think tok · 985s wall</div>
+      </div>
+      <div class="tile">
+        <div class="tile-name"><span class="dot" style="background:#00a888"></span>b030</div>
+        <div class="tile-idx">88.7</div>
+        <div class="tile-sub">Swift42 index</div>
+        <div class="tile-meta">139,226 think tok · 916s wall</div>
+      </div>
+      <div class="tile">
+        <div class="tile-name"><span class="dot" style="background:#d28e05"></span>sprompt</div>
+        <div class="tile-idx">89.1</div>
+        <div class="tile-sub">Swift42 index</div>
+        <div class="tile-meta">123,174 think tok · 824s wall</div>
+      </div>
+      <div class="tile">
+        <div class="tile-name"><span class="dot" style="background:#e24d8b"></span>effhigh</div>
+        <div class="tile-idx">87.7</div>
+        <div class="tile-sub">Swift42 index</div>
+        <div class="tile-meta">84,165 think tok · 495s wall</div>
+      </div>
+      <div class="tile">
+        <div class="tile-name"><span class="dot" style="background:#0aac23"></span>prod42</div>
+        <div class="tile-idx">94.0</div>
+        <div class="tile-sub">Swift42 index</div>
+        <div class="tile-meta">176,965 think tok · 1041s wall</div>
+      </div></div>
+
+<h2>Suite scores (0–100, % of items passed)</h2>
+<div class="legend"><span class="lg"><span class="dot" style="background:#338ced"></span>baseline</span><span class="lg"><span class="dot" style="background:#e76624"></span>b060</span><span class="lg"><span class="dot" style="background:#00a888"></span>b030</span><span class="lg"><span class="dot" style="background:#d28e05"></span>sprompt</span><span class="lg"><span class="dot" style="background:#e24d8b"></span>effhigh</span><span class="lg"><span class="dot" style="background:#0aac23"></span>prod42</span></div>
+<svg width="860" height="380" viewBox="0 0 860 380" role="img"
+     aria-label="Suite scores per configuration">
+  <line x1="56" y1="314.0" x2="844" y2="314.0" stroke="#2e2e2e" stroke-width="1"/><text x="48" y="318.0" text-anchor="end" fill="#9c9c9c" font-size="11">0</text><line x1="56" y1="239.0" x2="844" y2="239.0" stroke="#2e2e2e" stroke-width="1"/><text x="48" y="243.0" text-anchor="end" fill="#9c9c9c" font-size="11">25</text><line x1="56" y1="164.0" x2="844" y2="164.0" stroke="#2e2e2e" stroke-width="1"/><text x="48" y="168.0" text-anchor="end" fill="#9c9c9c" font-size="11">50</text><line x1="56" y1="89.0" x2="844" y2="89.0" stroke="#2e2e2e" stroke-width="1"/><text x="48" y="93.0" text-anchor="end" fill="#9c9c9c" font-size="11">75</text><line x1="56" y1="14.0" x2="844" y2="14.0" stroke="#2e2e2e" stroke-width="1"/><text x="48" y="18.0" text-anchor="end" fill="#9c9c9c" font-size="11">100</text>
+  <rect x="57.0" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#338ced" class="bar" data-tip="baseline / Terminal (agent + shell): 100 (14/14)"/><rect x="79.8" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#e76624" class="bar" data-tip="b060 / Terminal (agent + shell): 100 (14/14)"/><rect x="102.6" y="35.4" width="20.8" height="278.6" rx="4.0" fill="#00a888" class="bar" data-tip="b030 / Terminal (agent + shell): 93 (13/14)"/><rect x="125.4" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#d28e05" class="bar" data-tip="sprompt / Terminal (agent + shell): 100 (14/14)"/><rect x="148.2" y="56.9" width="20.8" height="257.1" rx="4.0" fill="#e24d8b" class="bar" data-tip="effhigh / Terminal (agent + shell): 86 (12/14)"/><rect x="171.0" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#0aac23" class="bar" data-tip="prod42 / Terminal (agent + shell): 100 (14/14)"/><rect x="219.8" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#338ced" class="bar" data-tip="baseline / Coding (hidden tests): 100 (14/14)"/><rect x="242.6" y="35.4" width="20.8" height="278.6" rx="4.0" fill="#e76624" class="bar" data-tip="b060 / Coding (hidden tests): 93 (13/14)"/><rect x="265.4" y="56.9" width="20.8" height="257.1" rx="4.0" fill="#00a888" class="bar" data-tip="b030 / Coding (hidden tests): 86 (12/14)"/><rect x="288.2" y="35.4" width="20.8" height="278.6" rx="4.0" fill="#d28e05" class="bar" data-tip="sprompt / Coding (hidden tests): 93 (13/14)"/><rect x="311.0" y="35.4" width="20.8" height="278.6" rx="4.0" fill="#e24d8b" class="bar" data-tip="effhigh / Coding (hidden tests): 93 (13/14)"/><rect x="333.8" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#0aac23" class="bar" data-tip="prod42 / Coding (hidden tests): 100 (14/14)"/><rect x="382.6" y="59.0" width="20.8" height="255.0" rx="4.0" fill="#338ced" class="bar" data-tip="baseline / Math (brute-force keys): 85 (17/20)"/><rect x="405.4" y="59.0" width="20.8" height="255.0" rx="4.0" fill="#e76624" class="bar" data-tip="b060 / Math (brute-force keys): 85 (17/20)"/><rect x="428.2" y="44.0" width="20.8" height="270.0" rx="4.0" fill="#00a888" class="bar" data-tip="b030 / Math (brute-force keys): 90 (18/20)"/><rect x="451.0" y="44.0" width="20.8" height="270.0" rx="4.0" fill="#d28e05" class="bar" data-tip="sprompt / Math (brute-force keys): 90 (18/20)"/><rect x="473.8" y="59.0" width="20.8" height="255.0" rx="4.0" fill="#e24d8b" class="bar" data-tip="effhigh / Math (brute-force keys): 85 (17/20)"/><rect x="496.6" y="29.0" width="20.8" height="285.0" rx="4.0" fill="#0aac23" class="bar" data-tip="prod42 / Math (brute-force keys): 95 (19/20)"/><rect x="545.4" y="89.0" width="20.8" height="225.0" rx="4.0" fill="#338ced" class="bar" data-tip="baseline / Instruction following: 75 (6/8)"/><rect x="568.2" y="126.5" width="20.8" height="187.5" rx="4.0" fill="#e76624" class="bar" data-tip="b060 / Instruction following: 62 (5/8)"/><rect x="591.0" y="89.0" width="20.8" height="225.0" rx="4.0" fill="#00a888" class="bar" data-tip="b030 / Instruction following: 75 (6/8)"/><rect x="613.8" y="126.5" width="20.8" height="187.5" rx="4.0" fill="#d28e05" class="bar" data-tip="sprompt / Instruction following: 62 (5/8)"/><rect x="636.6" y="89.0" width="20.8" height="225.0" rx="4.0" fill="#e24d8b" class="bar" data-tip="effhigh / Instruction following: 75 (6/8)"/><rect x="659.4" y="89.0" width="20.8" height="225.0" rx="4.0" fill="#0aac23" class="bar" data-tip="prod42 / Instruction following: 75 (6/8)"/><rect x="708.2" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#338ced" class="bar" data-tip="baseline / Knowledge (MCQ): 100 (24/24)"/><rect x="731.0" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#e76624" class="bar" data-tip="b060 / Knowledge (MCQ): 100 (24/24)"/><rect x="753.8" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#00a888" class="bar" data-tip="b030 / Knowledge (MCQ): 100 (24/24)"/><rect x="776.6" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#d28e05" class="bar" data-tip="sprompt / Knowledge (MCQ): 100 (24/24)"/><rect x="799.4" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#e24d8b" class="bar" data-tip="effhigh / Knowledge (MCQ): 100 (24/24)"/><rect x="822.2" y="14.0" width="20.8" height="300.0" rx="4.0" fill="#0aac23" class="bar" data-tip="prod42 / Knowledge (MCQ): 100 (24/24)"/>
+  <text x="124.4" y="334" text-anchor="middle" fill="#9c9c9c" font-size="12">Terminal</text><text x="287.2" y="334" text-anchor="middle" fill="#9c9c9c" font-size="12">Coding</text><text x="450.0" y="334" text-anchor="middle" fill="#9c9c9c" font-size="12">Math</text><text x="612.8" y="334" text-anchor="middle" fill="#9c9c9c" font-size="12">Instruction following</text><text x="775.6" y="334" text-anchor="middle" fill="#9c9c9c" font-size="12">Knowledge</text>
+</svg>
+<div class="note" style="margin-top:8px">Bars are % of items passed per suite (n shown in tooltip
+and table). INDEX = unweighted mean of the five suite scores — an AA-Intelligence-Index-style
+composite measured on our own 80-item suite; absolute value is NOT comparable to Artificial
+Analysis's published 35.7 for the base family, only the deltas between configs are the finding.</div>
+
+<h2>Table view</h2>
+<table>
+  <tr><th>suite</th><th>baseline</th><th>b060</th><th>b030</th><th>sprompt</th><th>effhigh</th><th>prod42</th></tr>
+  <tr><td>Terminal (agent + shell)</td><td>14/14 = 100.0</td><td>14/14 = 100.0</td><td>13/14 = 92.9</td><td>14/14 = 100.0</td><td>12/14 = 85.7</td><td>14/14 = 100.0</td></tr><tr><td>Coding (hidden tests)</td><td>14/14 = 100.0</td><td>13/14 = 92.9</td><td>12/14 = 85.7</td><td>13/14 = 92.9</td><td>13/14 = 92.9</td><td>14/14 = 100.0</td></tr><tr><td>Math (brute-force keys)</td><td>17/20 = 85.0</td><td>17/20 = 85.0</td><td>18/20 = 90.0</td><td>18/20 = 90.0</td><td>17/20 = 85.0</td><td>19/20 = 95.0</td></tr><tr><td>Instruction following</td><td>6/8 = 75.0</td><td>5/8 = 62.5</td><td>6/8 = 75.0</td><td>5/8 = 62.5</td><td>6/8 = 75.0</td><td>6/8 = 75.0</td></tr><tr><td>Knowledge (MCQ)</td><td>24/24 = 100.0</td><td>24/24 = 100.0</td><td>24/24 = 100.0</td><td>24/24 = 100.0</td><td>24/24 = 100.0</td><td>24/24 = 100.0</td></tr><tr class='idxrow'><td><b>INDEX (mean)</b></td><td><b>92.0</b></td><td><b>88.1</b></td><td><b>88.7</b></td><td><b>89.1</b></td><td><b>87.7</b></td><td><b>94.0</b></td></tr>
+</table>
+
+<h2>Method (receipts)</h2>
+<div class="note">
+  <b>Terminal (14)</b> — model drives a real Git Bash sandbox through a run_command tool
+  (agent loop, max 40 commands, must end with FINAL:); graders recompute ground truth from the
+  generated inputs. <b>Coding (14)</b> — LiveCodeBench-style problems; last solution fence defining
+  the required symbol is extracted and run against hidden tests. <b>Math (20)</b> — exact-integer
+  problems; every answer key locked by an independent brute-force verifier. <b>Instruction
+  following (8)</b> — programmatic format checkers (JSON schema, constraints, tables, CSV).
+  <b>Knowledge (24)</b> — 4-option MCQ, letter-exact grading.<br><br>
+  Configs: <b>baseline</b> = production defaults (temp 1.0, top_p 0.95, top_k 20, xhigh effort);
+  <b>b060</b> = temp 0.6 (Qwen thinking-mode recommendation); <b>b030</b> = temp 0.3;
+  <b>sprompt</b> = temp 0.6 + expert system prompt; <b>effhigh</b> = temp 0.6, effort high;
+  <b>prod42</b> = the production recipe: defaults + clients send max_tokens 65536 (raises the
+  wrapper's 75% thinking cap 24.5k → 49k). Composite receipts: math+coding from the bigbudget
+  run (the only suites the budget binds — their caps scale with max_tokens), terminal/ifbench/
+  knowledge from baseline (fixed per-suite caps, identical conditions). Each record keeps its
+  true origin config in runs/prod42.jsonl.
+  All served by the SAME production wrapper — no restarts, no downtime. Raw per-item receipts:
+  runs/&lt;config&gt;.jsonl in the swift42 harness folder.
+</div>
+<script>
+  const tip = document.getElementById('tip') || (() => {
+    const t = document.createElement('div'); t.id = 'tip'; document.body.appendChild(t); return t;
+  })();
+  document.querySelectorAll('.bar').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      tip.textContent = el.dataset.tip;
+      tip.style.left = (e.clientX + 14) + 'px';
+      tip.style.top = (e.clientY - 10) + 'px';
+      tip.style.opacity = 1;
+    });
+    el.addEventListener('mouseleave', () => tip.style.opacity = 0);
+  });
+</script>
+</body>
+</html>

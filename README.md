@@ -32,7 +32,9 @@ first launch, and verification. Ready-made files:
 
 - `examples/serve-1m.cmd` — the launcher (edit two paths, run)
 - `examples/basalt_swift_config.json` — the relaxed 262K variant, config-json style
-- `scripts/watchdog.vbs` — 5-minute keep-alive watchdog for production use
+- `scripts/watchdog.vbs` — 5-minute keep-alive watchdog template (simple)
+- `swift42/swift_watchdog.ps1` — the watchdog we actually run: scheduled task, checks the
+  HTTP port (not just the process) and never double-launches during model load
 - `scripts/run_needle.py` — verify 1M recall yourself with the exact needle test below
 
 ## The live configuration (one line, that's the whole secret)
@@ -92,6 +94,34 @@ The memory story: NVFP4 KV ≈ 2 KB/token → 1M tokens ≈ 2 GB of KV, pinned i
 memory, and every Muse engine we measured — in one page:
 [docs/swift-vs-muse.html](docs/swift-vs-muse.html).
 
+## Can it be made smarter with settings alone? (Swift42 index, 2026-12-30)
+
+The vendor anchor for this model family is 35.7 on the Artificial Analysis Intelligence
+Index (Terminal-Bench 4.1: 32.8). We can't run their harness, so we built the same spirit
+locally — **Swift42**, an 80-item battery across terminal (agent loop on real bash), coding
+(subprocess-graded), math (brute-force-locked keys), instruction-following and knowledge,
+every grader machine-checked both ways. Then we swept serving settings against it, paired,
+zero downtime:
+
+| Config | Change vs production defaults | INDEX (0–100) |
+|---|---|---|
+| **baseline** | *(temp 1.0, top_p 0.95, top_k 20, effort xhigh)* | **92.0** |
+| + coaching system prompt | temp 0.6 | 89.1 |
+| temp 0.3 | | 88.7 |
+| temp 0.6 | | 88.1 |
+| effort high | | 87.7 (2.1× faster) |
+
+**Every sampling change made it worse — the served defaults are already right.** But one
+request-pattern change DID work: the wrapper caps thinking at 75% of the client's
+`max_tokens`, and two math fails died at exactly that ceiling. Asking for
+`max_tokens 65536` (49k thinking) — same sampling, same server, zero downtime — lifted the
+index to **94.0** (+2.0): one hard item used 46k thinking tokens to finish, more than
+double the old cap. What's left: one problem that exhausts even 49k thinking, and two
+instruction-following weaknesses (character reversal, strict sentence counting) that no
+setting fixes. Full method, the composite receipt, per-item raw runs, and the harness to
+reproduce: [docs/SWIFT42.md](docs/SWIFT42.md) + `swift42/`, dashboard:
+[`swift42/swift42_dashboard.html`](swift42/swift42_dashboard.html).
+
 ## Ops notes we learned the hard way
 
 - Rollbacks: keep the previous engine directory intact; repointing the launcher is a
@@ -99,8 +129,11 @@ memory, and every Muse engine we measured — in one page:
   v0.3.18/19's Ada tuning DID transfer, +12.5% decode. Pack-specific claims need a
   pack-specific bench: the vendor's "+5.9%" was understated for us.)
 - Run the server detached with captured output + a watchdog that revives it
-  (`scripts/watchdog.vbs` — a 5-minute-cycle `tasklist` check + relaunch).
-  Console-window servers die with the window.
+  (`scripts/watchdog.vbs` template, or our production version `swift42/swift_watchdog.ps1`
+  as a 5-minute scheduled task — it checks the HTTP port, not just the process, and skips
+  relaunch while the engine is still loading).
+  Console-window servers die with the window — and engines can also exit silently under
+  memory pressure with no log line at all (happened once, the watchdog is the fix).
 - Where did the engine gains come from without any pack change? Upstream Ada/sm_89
   tuning (W4A4 INT8 prefill path, adaptive draft-expert cache) — i.e. engine updates
   can be free speed on old hardware; re-bench after every update.
